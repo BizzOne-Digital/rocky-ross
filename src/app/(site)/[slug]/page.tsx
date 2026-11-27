@@ -39,6 +39,11 @@ export default async function BusinessSlugPage({ params }: Props) {
     redirect("/dj-reference/index.html");
   }
 
+  // Approved TRIMS design handoff, served as static HTML (owner review; noindex until approved).
+  if (resolved.business.slug === "trims-barbershop") {
+    redirect("/trims-reference/index.html");
+  }
+
   return (
     <BusinessPageView
       business={resolved.business as Parameters<typeof BusinessPageView>[0]["business"]}
