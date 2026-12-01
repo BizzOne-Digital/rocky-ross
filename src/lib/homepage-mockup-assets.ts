@@ -12,9 +12,13 @@ export const HOMEPAGE_MOCKUP = {
   lowerTexture: `${BASE}/ss-17-lower-texture.png`,
   sectionBg: `${BASE}/ss-16-section-bg.jpg`,
   campusPhoto: `${BASE}/ss-18-campus.jpg`,
+  merchPhoto: `${BASE}/ss-15-merch.jpg`,
+  welcomeBanner: `${BASE}/ss-20-welcome-banner.jpg`,
+  heroCorner: `${BASE}/ss-21-hero-corner.png`,
+  heroNote: `${BASE}/ss-22-hero-note.png`,
   footerCollage: `${BASE}/ss-19-footer-collage.png`,
-  /** Faint hero watermark (RR) */
-  heroRrLogo: "/images/dj/Rocky-Ross-Crest.jpg",
+  /** Faint teal RR outline, cropped from the client reference */
+  heroRrLogo: `${BASE}/ss-23-hero-rr.png`,
 } as const;
 
 const TILE_BY_SLUG: Record<BusinessSlug, string> = {

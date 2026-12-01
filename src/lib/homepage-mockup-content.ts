@@ -111,3 +111,6 @@ export const HOMEPAGE_REVIEW_BUSINESS_ORDER = HOMEPAGE_TILE_ORDER;
 export const HOMEPAGE_CAMPUS_FACEBOOK = "https://www.facebook.com/inkedandinfusedcos";
 
 export const HOMEPAGE_VIP_SMS_EXAMPLE = "VIP Tacos Alex April 5";
+
+/** Pre-filled text body: keyword only, so a visitor never sends the sample name. */
+export const HOMEPAGE_VIP_SMS_BODY = "VIP";

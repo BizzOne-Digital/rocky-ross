@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const s = await getGlobalSettings();
   const canonical = getSiteUrl();
   return {
-    title: s.seoDefaultTitle,
+    title: { absolute: s.seoDefaultTitle },
     description: s.seoDefaultDescription,
     alternates: { canonical },
     openGraph: {
