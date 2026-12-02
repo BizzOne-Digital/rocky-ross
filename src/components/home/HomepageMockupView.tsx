@@ -190,7 +190,7 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
           </nav>
 
           {/* Corner artwork · faint RR · signed note */}
-          <div className="relative mx-auto mt-1 flex h-32 max-w-6xl items-start justify-between sm:h-44 md:h-56 lg:h-60">
+          <div className="relative mx-auto mt-1 flex h-40 max-w-6xl items-start justify-between sm:h-44 md:h-56 lg:h-60">
             <div className="relative h-full w-[38%] max-w-[26rem] [mask-image:radial-gradient(ellipse_64%_66%_at_40%_44%,black_52%,transparent_96%)]">
               <Image
                 src={HOMEPAGE_MOCKUP.heroCorner}
@@ -268,7 +268,7 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
               <span className="text-xl text-hub-teal" aria-hidden="true">↓</span>
             </p>
 
-            <ul className="mt-5 grid w-full min-w-0 list-none grid-cols-1 gap-4 min-[520px]:grid-cols-2 lg:grid-cols-5 lg:items-stretch lg:gap-3">
+            <ul className="mt-5 grid w-full min-w-0 list-none grid-cols-5 items-stretch gap-1 sm:gap-2 lg:gap-3">
               {HOMEPAGE_TILE_ORDER.map((slug) => {
                 const copy = BUSINESS_TILE_COPY[slug];
                 const name = BUSINESS_TILE_PRIMARY_NAME[slug];
@@ -277,7 +277,7 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
                 return (
                   <li key={slug} className="flex min-h-0">
                     <article className="flex h-full w-full flex-col border border-gold/70 bg-black/60 shadow-[inset_0_0_0_1px_rgba(46,196,188,0.12)]">
-                      <div className="relative h-[11rem] w-full shrink-0 overflow-hidden sm:h-[12rem] lg:h-[10.5rem] xl:h-[11.5rem]">
+                      <div className="relative h-[8.5rem] w-full shrink-0 overflow-hidden sm:h-[12rem] lg:h-[10.5rem] xl:h-[11.5rem]">
                         <Image
                           src={tileSrc}
                           alt={name}
@@ -286,34 +286,36 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
                           sizes="(max-width:1024px) 50vw, 20vw"
                         />
                       </div>
-                      <div className="flex min-h-0 flex-1 flex-col items-center px-2 pb-3 pt-3 text-center sm:px-3 sm:pb-4">
-                        <h3 className="font-display text-lg font-bold uppercase leading-tight tracking-wide text-gold sm:text-xl">
+                      <div className="flex min-h-0 flex-1 flex-col items-center px-0.5 pb-2 pt-2 text-center sm:px-3 sm:pb-4 sm:pt-3">
+                        <h3 className="font-display text-[11px] font-bold uppercase leading-tight tracking-normal text-gold sm:text-xl sm:tracking-wide">
                           {name}
                         </h3>
-                        <div className="mt-2 flex min-h-[6rem] w-full flex-col items-center justify-start gap-1.5">
+                        <div className="mt-1 flex min-h-[3.5rem] w-full flex-col items-center justify-start gap-1 sm:mt-2 sm:min-h-[6rem] sm:gap-1.5">
                           <p
-                            className={`font-sans text-sm font-bold uppercase tracking-[0.12em] ${TILE_CATEGORY_ACCENT[slug]}`}
+                            className={`hidden font-sans text-[9px] font-bold uppercase leading-tight tracking-normal sm:block sm:text-sm sm:tracking-[0.12em] ${TILE_CATEGORY_ACCENT[slug]}`}
                           >
                             {formatCategoryLine(slug, copy)}
                           </p>
                           {copy.subheadline ? (
-                            <p className="px-1 font-sans text-[13px] font-bold uppercase leading-snug tracking-[0.08em] text-hub-teal">
+                            <p className="px-1 font-sans text-[9px] font-bold uppercase leading-tight tracking-normal text-hub-teal sm:text-[13px] sm:leading-snug sm:tracking-[0.08em]">
                               {copy.subheadline}
                             </p>
                           ) : null}
-                          <p className="max-w-full text-[13px] font-medium uppercase leading-snug tracking-[0.06em] text-ivory/90">
+                          <p className="hidden max-w-full text-[13px] font-medium uppercase leading-snug tracking-[0.06em] text-ivory/90 sm:block">
                             {copy.bullets.replace(/·/g, " • ")}
                           </p>
                         </div>
-                        <div className="relative mx-auto mt-2 h-[5.5rem] w-full max-w-[11.5rem] shrink-0">
+                        <div className="relative mx-auto my-2 h-12 w-full max-w-[11.5rem] shrink-0 sm:mt-2 sm:h-[5.5rem]">
                           <Image src={logoSrc} alt="" fill className="object-contain object-center" sizes="184px" />
                         </div>
                         <Link
                           href={`/${slug}`}
-                          className="mt-3 flex w-full items-center justify-center gap-1.5 border border-gold/80 bg-black/40 py-3 font-sans text-[13px] font-semibold uppercase tracking-[0.14em] text-ivory transition hover:bg-brass/15"
+                          aria-label={`View details: ${name}`}
+                          className="mt-auto flex w-full items-center justify-center gap-1 border border-gold/80 bg-black/40 py-2 font-sans text-[9px] font-semibold uppercase tracking-normal text-ivory transition hover:bg-brass/15 sm:mt-3 sm:gap-1.5 sm:py-3 sm:text-[13px] sm:tracking-[0.14em]"
                         >
-                          View details
-                          <ArrowIcon className="h-3.5 w-3.5 shrink-0" />
+                          <span className="sm:hidden">View</span>
+                          <span className="hidden sm:inline">View details</span>
+                          <ArrowIcon className="h-2.5 w-2.5 shrink-0 sm:h-3.5 sm:w-3.5" />
                         </Link>
                       </div>
                     </article>
