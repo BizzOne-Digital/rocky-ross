@@ -42,6 +42,14 @@ function formatCategoryLine(slug: BusinessSlug, copy: BusinessTileCopy) {
   return `— ${copy.headline} —`;
 }
 
+const MOBILE_TILE_SUBTITLE: Record<BusinessSlug, string> = {
+  "ross-squad-djs-event-rentals": "Ross Squad DJs & Rentals",
+  "old-north-end-tattoos": "Tattoos",
+  "el-gringos-tacos": "Tacos",
+  "tequila-chilladas-bar": "Bar / Beer Garden Cigar Lounge",
+  "trims-barbershop": "Barbershop",
+};
+
 const HERO_SERVICE_COLOR: Record<(typeof HUB_CAMPUS_SERVICE_LINE)[number], string> = {
   TRIMS: "text-[#2fd4ff]",
   TATTOOS: "text-ivory",
@@ -190,8 +198,8 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
           </nav>
 
           {/* Corner artwork · faint RR · signed note */}
-          <div className="relative mx-auto mt-1 flex h-40 max-w-6xl items-start justify-between sm:h-44 md:h-56 lg:h-60">
-            <div className="relative h-full w-[38%] max-w-[26rem] [mask-image:radial-gradient(ellipse_64%_66%_at_40%_44%,black_52%,transparent_96%)]">
+          <div className="relative mx-auto mt-1 flex h-[38vw] max-w-6xl items-start justify-between sm:h-44 md:h-56 lg:h-60">
+            <div className="relative h-full w-[41%] max-w-[26rem] [mask-image:radial-gradient(ellipse_64%_66%_at_40%_44%,black_52%,transparent_96%)]">
               <Image
                 src={HOMEPAGE_MOCKUP.heroCorner}
                 alt=""
@@ -202,12 +210,12 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
               />
             </div>
             <div
-              className="pointer-events-none absolute left-1/2 top-3 h-[70%] w-[34%] max-w-[17rem] -translate-x-1/2 mix-blend-lighten [mask-image:radial-gradient(ellipse_70%_75%_at_50%_50%,black_55%,transparent_100%)]"
+              className="pointer-events-none absolute left-1/2 top-2 h-[78%] w-[38%] max-w-[17rem] -translate-x-1/2 mix-blend-lighten [mask-image:radial-gradient(ellipse_70%_75%_at_50%_50%,black_55%,transparent_100%)]"
               aria-hidden="true"
             >
               <Image src={HOMEPAGE_MOCKUP.heroRrLogo} alt="" fill className="object-contain" sizes="288px" />
             </div>
-            <div className="relative mt-2 h-[92%] w-[34%] max-w-[18rem] rotate-[3deg] [mask-image:radial-gradient(ellipse_60%_64%_at_50%_52%,black_50%,transparent_96%)]">
+            <div className="relative mt-2 h-[92%] w-[36%] max-w-[18rem] rotate-[3deg] [mask-image:radial-gradient(ellipse_60%_64%_at_50%_52%,black_50%,transparent_96%)]">
               <Image
                 src={HOMEPAGE_MOCKUP.heroNote}
                 alt="Signed note from Rocky Ross: Honest work. Genuine care. Thank you for letting us earn your trust."
@@ -220,34 +228,34 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
 
           {/* Centered branding */}
           <div className="mx-auto min-w-0 max-w-5xl text-center">
-            <h1 className="font-display gold-gradient text-[clamp(2.1rem,7.4vw,5.2rem)] font-bold leading-[1.02]">
+            <h1 className="font-display gold-gradient whitespace-nowrap text-[8.2vw] font-bold leading-[1.02] sm:text-[clamp(2.1rem,7.4vw,5.2rem)]">
               {brandName}
             </h1>
-            <p className="mt-2 font-serif text-[clamp(0.9rem,2.6vw,1.9rem)] font-semibold uppercase tracking-[0.3em] text-ivory sm:tracking-[0.42em]">
+            <p className="mt-2 font-serif text-[3.6vw] font-semibold uppercase tracking-[0.3em] sm:text-[clamp(0.9rem,2.6vw,1.9rem)] text-ivory sm:tracking-[0.42em]">
               A.K.A. The Double R Group
             </p>
             <OrnateDivider className="mt-3" />
-            <p className="font-display mt-3 break-words text-[clamp(2.2rem,8.4vw,6rem)] font-extrabold uppercase leading-[0.98]">
+            <p className="font-display mt-3 whitespace-nowrap text-[9.6vw] font-extrabold sm:text-[clamp(2.2rem,8.4vw,6rem)] uppercase leading-[0.98]">
               <span className="gold-gradient">Inked</span>{" "}
               <span className="text-hub-teal drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)]">&amp;</span>{" "}
               <span className="gold-gradient">Infused</span>
             </p>
-            <p className="mt-3 font-display text-[clamp(1.2rem,3.6vw,2.4rem)] font-bold uppercase tracking-[0.34em] text-ivory sm:tracking-[0.5em]">
+            <p className="mt-2 font-display text-[6vw] font-bold uppercase tracking-[0.34em] sm:mt-3 sm:text-[clamp(1.2rem,3.6vw,2.4rem)] text-ivory sm:tracking-[0.5em]">
               Fun Hub
             </p>
             <OrnateDivider className="mt-3" />
-            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sans text-[clamp(1.05rem,3.4vw,2.2rem)] font-extrabold uppercase tracking-[0.04em]">
+            <p className="mt-3 flex flex-nowrap items-center justify-center gap-x-[1.4vw] font-sans text-[3.7vw] sm:mt-4 sm:flex-wrap sm:gap-x-3 sm:gap-y-1 sm:text-[clamp(1.05rem,3.4vw,2.2rem)] font-extrabold uppercase tracking-[0.04em]">
               {HUB_CAMPUS_SERVICE_LINE.map((word, i) => (
-                <span key={word} className="inline-flex items-center gap-3">
+                <span key={word} className="inline-flex items-center gap-[1.4vw] sm:gap-3">
                   {i > 0 && <span className="text-gold">•</span>}
                   <span className={HERO_SERVICE_COLOR[word]}>{word}</span>
                 </span>
               ))}
             </p>
-            <p className="mt-2 font-serif text-[clamp(1rem,2.6vw,1.6rem)] font-semibold uppercase tracking-[0.3em] text-ivory sm:tracking-[0.4em]">
+            <p className="mt-1 font-serif text-[3.8vw] font-semibold uppercase tracking-[0.3em] sm:mt-2 sm:text-[clamp(1rem,2.6vw,1.6rem)] text-ivory sm:tracking-[0.4em]">
               All Under One Roof.
             </p>
-            <p className="mx-auto mt-4 max-w-3xl font-serif text-[clamp(1.05rem,2.3vw,1.6rem)] font-medium leading-snug text-[#f3dc9e]">
+            <p className="mx-auto mt-3 max-w-3xl font-serif text-[4.1vw] sm:mt-4 sm:text-[clamp(1.05rem,2.3vw,1.6rem)] font-medium leading-snug text-[#f3dc9e]">
               {HOMEPAGE_HERO_INTRO}
             </p>
             <OrnateDivider className="mt-4" />
@@ -268,7 +276,7 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
               <span className="text-xl text-hub-teal" aria-hidden="true">↓</span>
             </p>
 
-            <ul className="mt-5 grid w-full min-w-0 list-none grid-cols-5 items-stretch gap-1 sm:gap-2 lg:gap-3">
+            <ul className="mt-5 grid w-full min-w-0 list-none grid-cols-5 items-stretch gap-[1.2vw] sm:gap-2 lg:gap-3">
               {HOMEPAGE_TILE_ORDER.map((slug) => {
                 const copy = BUSINESS_TILE_COPY[slug];
                 const name = BUSINESS_TILE_PRIMARY_NAME[slug];
@@ -277,7 +285,7 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
                 return (
                   <li key={slug} className="flex min-h-0">
                     <article className="flex h-full w-full flex-col border border-gold/70 bg-black/60 shadow-[inset_0_0_0_1px_rgba(46,196,188,0.12)]">
-                      <div className="relative h-[8.5rem] w-full shrink-0 overflow-hidden sm:h-[12rem] lg:h-[10.5rem] xl:h-[11.5rem]">
+                      <div className="relative aspect-[5/7] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-[12rem] lg:h-[10.5rem] xl:h-[11.5rem]">
                         <Image
                           src={tileSrc}
                           alt={name}
@@ -286,32 +294,35 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
                           sizes="(max-width:1024px) 50vw, 20vw"
                         />
                       </div>
-                      <div className="flex min-h-0 flex-1 flex-col items-center px-0.5 pb-2 pt-2 text-center sm:px-3 sm:pb-4 sm:pt-3">
-                        <h3 className="font-display text-[11px] font-bold uppercase leading-tight tracking-normal text-gold sm:text-xl sm:tracking-wide">
+                      <div className="flex min-h-0 flex-1 flex-col items-center px-[0.6vw] pb-[1.6vw] pt-[1.6vw] text-center sm:px-3 sm:pb-4 sm:pt-3">
+                        <h3 className="min-h-[6.6vw] font-display text-[2.7vw] font-bold uppercase leading-[1.15] tracking-normal text-gold sm:min-h-0 sm:text-xl sm:tracking-wide">
                           {name}
                         </h3>
-                        <div className="mt-1 flex min-h-[3.5rem] w-full flex-col items-center justify-start gap-1 sm:mt-2 sm:min-h-[6rem] sm:gap-1.5">
+                        <div className="mt-[0.8vw] flex min-h-[9.5vw] w-full flex-col items-center justify-start gap-1 sm:mt-2 sm:min-h-[6rem] sm:gap-1.5">
                           <p
                             className={`hidden font-sans text-[9px] font-bold uppercase leading-tight tracking-normal sm:block sm:text-sm sm:tracking-[0.12em] ${TILE_CATEGORY_ACCENT[slug]}`}
                           >
                             {formatCategoryLine(slug, copy)}
                           </p>
                           {copy.subheadline ? (
-                            <p className="px-1 font-sans text-[9px] font-bold uppercase leading-tight tracking-normal text-hub-teal sm:text-[13px] sm:leading-snug sm:tracking-[0.08em]">
+                            <p className="hidden px-1 font-sans text-[9px] font-bold uppercase leading-tight tracking-normal text-hub-teal sm:block sm:text-[13px] sm:leading-snug sm:tracking-[0.08em]">
                               {copy.subheadline}
                             </p>
                           ) : null}
+                          <p className={`font-sans text-[2.3vw] font-bold uppercase leading-[1.2] tracking-normal sm:hidden ${TILE_CATEGORY_ACCENT[slug]}`}>
+                            {MOBILE_TILE_SUBTITLE[slug]}
+                          </p>
                           <p className="hidden max-w-full text-[13px] font-medium uppercase leading-snug tracking-[0.06em] text-ivory/90 sm:block">
                             {copy.bullets.replace(/·/g, " • ")}
                           </p>
                         </div>
-                        <div className="relative mx-auto my-2 h-12 w-full max-w-[11.5rem] shrink-0 sm:mt-2 sm:h-[5.5rem]">
+                        <div className="relative mx-auto my-[1.4vw] h-[16vw] w-full max-w-[11.5rem] shrink-0 sm:mt-2 sm:h-[5.5rem]">
                           <Image src={logoSrc} alt="" fill className="object-contain object-center" sizes="184px" />
                         </div>
                         <Link
                           href={`/${slug}`}
                           aria-label={`View details: ${name}`}
-                          className="mt-auto flex w-full items-center justify-center gap-1 border border-gold/80 bg-black/40 py-2 font-sans text-[9px] font-semibold uppercase tracking-normal text-ivory transition hover:bg-brass/15 sm:mt-3 sm:gap-1.5 sm:py-3 sm:text-[13px] sm:tracking-[0.14em]"
+                          className="mt-auto flex w-full items-center justify-center gap-0.5 border border-gold/80 bg-black/40 py-[1.8vw] font-sans text-[2.4vw] font-semibold uppercase tracking-normal text-ivory transition hover:bg-brass/15 sm:mt-3 sm:gap-1.5 sm:py-3 sm:text-[13px] sm:tracking-[0.14em]"
                         >
                           <span className="sm:hidden">View</span>
                           <span className="hidden sm:inline">View details</span>
