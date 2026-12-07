@@ -295,10 +295,10 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
                         />
                       </div>
                       <div className="flex min-h-0 flex-1 flex-col items-center px-[0.6vw] pb-[1.6vw] pt-[1.6vw] text-center sm:px-3 sm:pb-4 sm:pt-3">
-                        <h3 className="min-h-[6.6vw] font-display text-[2.7vw] font-bold uppercase leading-[1.15] tracking-normal text-gold sm:min-h-0 sm:text-xl sm:tracking-wide">
+                        <h3 className="min-h-[9.4vw] font-display text-[2.7vw] font-bold uppercase leading-[1.15] tracking-normal text-gold sm:min-h-0 sm:text-xl sm:tracking-wide">
                           {name}
                         </h3>
-                        <div className="mt-[0.8vw] flex min-h-[9.5vw] w-full flex-col items-center justify-start gap-1 sm:mt-2 sm:min-h-[6rem] sm:gap-1.5">
+                        <div className="mt-[0.8vw] flex min-h-[13vw] w-full flex-col items-center justify-start gap-1 sm:mt-2 sm:min-h-[6rem] sm:gap-1.5">
                           <p
                             className={`hidden font-sans text-[9px] font-bold uppercase leading-tight tracking-normal sm:block sm:text-sm sm:tracking-[0.12em] ${TILE_CATEGORY_ACCENT[slug]}`}
                           >
@@ -309,7 +309,7 @@ export function HomepageMockupView({ brandName }: { brandName: string }) {
                               {copy.subheadline}
                             </p>
                           ) : null}
-                          <p className={`font-sans text-[2.3vw] font-bold uppercase leading-[1.2] tracking-normal sm:hidden ${TILE_CATEGORY_ACCENT[slug]}`}>
+                          <p className={`font-sans text-[2.2vw] font-bold uppercase leading-[1.2] tracking-normal sm:hidden ${TILE_CATEGORY_ACCENT[slug]}`}>
                             {MOBILE_TILE_SUBTITLE[slug]}
                           </p>
                           <p className="hidden max-w-full text-[13px] font-medium uppercase leading-snug tracking-[0.06em] text-ivory/90 sm:block">
